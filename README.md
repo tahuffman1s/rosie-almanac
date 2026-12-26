@@ -3,8 +3,8 @@
 The sky, a day to a page. App id `eros.almanac`, no permissions, no network: everything is
 worked out on the reader from its clock and a place you choose.
 
-![A day](../../docs/screenshots/almanac-day.png)
-![A month of moons](../../docs/screenshots/almanac-month.png)
+![A day](docs/screenshots/almanac-day.png)
+![A month of moons](docs/screenshots/almanac-month.png)
 
 ## Using it
 
@@ -34,18 +34,18 @@ navigation.
 
 ## Screens
 
-![Summer](../../docs/screenshots/almanac-summer.png)
-![South](../../docs/screenshots/almanac-south.png)
-![Polar night](../../docs/screenshots/almanac-polar.png)
-![No place yet](../../docs/screenshots/almanac-noplace.png)
-![Places](../../docs/screenshots/almanac-places.png)
-![Clock not set](../../docs/screenshots/almanac-noclock.png)
+![Summer](docs/screenshots/almanac-summer.png)
+![South](docs/screenshots/almanac-south.png)
+![Polar night](docs/screenshots/almanac-polar.png)
+![No place yet](docs/screenshots/almanac-noplace.png)
+![Places](docs/screenshots/almanac-places.png)
+![Clock not set](docs/screenshots/almanac-noclock.png)
 
 Regenerate one:
 
 ```
 ROSIE_PLATFORM=sim ROSIE_APP_DATA=$(mktemp -d) ROSIE_SIM_ROOT=$(mktemp -d) \
-  ALMANAC_DEMO=day ROSIE_SIM_SCRIPT=apps/almanac/sim/day.txt ROSIE_SIM_OUT=out.png \
+  ALMANAC_DEMO=day ROSIE_SIM_SCRIPT=sim/day.txt ROSIE_SIM_OUT=out.png \
   cargo run -p rosie-almanac
 ```
 
@@ -58,3 +58,10 @@ Sim only; not yet run on the device.
 `sky` (the astronomy), `day` (what is said about a day, in words), `places`, `store` (the place
 chosen), `ui` (state and messages; `views` the screens; `widgets` the moon and the sun's way
 drawn by hand; `demo` scenes). `cargo test -p rosie-almanac`.
+
+## Releases
+
+A push to `main` with a new version in `app.toml` (and the same in `Cargo.toml`) is tested, built and
+released here as `v<version>` by the workflow all of Rosie's apps share
+([rosie-apps](https://github.com/tahuffman1s/rosie-apps), `app.yml`). Rosie's store, whose signed
+index rosie-apps keeps, takes the latest release from here.
